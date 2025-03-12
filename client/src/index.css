@@ -1,0 +1,68 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Center the form on the page */
+.register-page,
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90vh; /* Adjust height as needed */
+  background-color: #f0f2f5; /* Light gray background */
+}
+
+/* Style the form container */
+.register-form,
+.login-form {
+  width: 400px; /* Adjust the width as needed */
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+}
+
+/* Style the form title */
+.register-form h1,
+.login-form h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+  color: #1890ff; /* Ant Design primary color */
+}
+
+/* Style the form inputs */
+.register-form .ant-form-item-label,
+.login-form .ant-form-item-label {
+  font-weight: bold;
+}
+
+/* Style the form buttons */
+.register-form .btn,
+.login-form .btn {
+  width: 100%;
+}
+
+/* Style the links */
+.register-form a,
+.login-form a {
+  color: #1890ff; /* Ant Design primary color */
+  text-decoration: none;
+}
+
+.register-form a:hover,
+.login-form a:hover {
+  text-decoration: underline;
+}
+
+/* Navbar styling */
+.navbar {
+  background-color: hotpink !important;
+}
+
+/* Content styling */
+.content {
+  height: 80vh;
+}
