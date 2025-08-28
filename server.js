@@ -4,10 +4,10 @@ const dotenv = require("dotenv");
 const connectDB = require("./config/connectDB");
 const path = require("path");
 
-// Load environment variables
+// Load environment variables from .env file
 dotenv.config();
 
-// Database connection
+// Connect to MongoDB with error logging
 connectDB();
 
 // Create Express app
@@ -21,28 +21,23 @@ app.use(express.json());
 app.use("/api/v1/transactions", require("./routes/TransactionRoute"));
 app.use("/api/v1/users", require("./routes/userRoute"));
 
-// Production Configuration
+// Production config: serve client build files
 if (process.env.NODE_ENV === "production") {
-  // Set static folder
   app.use(express.static(path.join(__dirname, "../client/build")));
 
   // Handle client-side routing
   app.get("*", (req, res) => {
-    res.sendFile(
-      path.resolve(__dirname, "../client/build", "index.html")
-    );
+    res.sendFile(path.resolve(__dirname, "../client/build", "index.html"));
   });
-}
-
-// Development fallback
-else {
+} else {
+  // Development fallback route
   app.get("/", (req, res) => {
     res.send("API is running...");
   });
 }
 
-// Server configuration
+// Start server and listen on specified port
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {
-  console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
+  console.log(`Server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);
 });
